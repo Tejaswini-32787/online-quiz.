@@ -1,0 +1,25 @@
+name: Python Quiz CI
+
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Linting
+        run: flake8 quiz.py test_quiz.py
+
+      - name: Run Unit Tests
+        run: pytest -v
